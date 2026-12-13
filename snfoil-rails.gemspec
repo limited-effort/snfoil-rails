@@ -29,6 +29,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
 
   spec.add_dependency 'activesupport', '>= 5.2.6'
+  spec.add_dependency 'rack', '>= 3.1'
   spec.add_dependency 'snfoil', '>= 1.1.0', '< 2.0'
   spec.add_dependency 'snfoil-controller', '>= 1.1.1', '< 2.0'
 end

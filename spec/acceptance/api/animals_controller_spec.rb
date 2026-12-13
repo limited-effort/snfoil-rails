@@ -60,6 +60,22 @@ RSpec.describe Api::AnimalsController, type: :controller do
       expect(json['animal']['id']).to be_positive
       expect(json['animal']['name']).to eq animal[:name]
     end
+
+    context 'when the object is invalid' do
+      let(:animal) { { name: '' } }
+
+      it 'does not create the object' do
+        expect do
+          post :create, params: { animal: animal }
+        end.not_to change(Animal, :count)
+      end
+
+      it 'responds with 422 and the errors' do
+        post :create, params: { animal: animal }
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(JSON.parse(response.body)).to eq('name' => ["can't be blank"])
+      end
+    end
   end
 
   describe 'PUT :update' do
@@ -74,6 +90,19 @@ RSpec.describe Api::AnimalsController, type: :controller do
       put :update, params: { id: animal.id, animal: { name: 'Alex Lifeson' } }
       json = JSON.parse(response.body)
       expect(json['animal']['id']).to eq animal.id
+    end
+
+    context 'when the object is invalid' do
+      it 'does not update the object' do
+        put :update, params: { id: animal.id, animal: { name: '' } }
+        expect(animal.reload.name).not_to be_empty
+      end
+
+      it 'responds with 422 and the errors' do
+        put :update, params: { id: animal.id, animal: { name: '' } }
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(JSON.parse(response.body)).to eq('name' => ["can't be blank"])
+      end
     end
   end
 
@@ -90,6 +119,21 @@ RSpec.describe Api::AnimalsController, type: :controller do
     it 'responds with 204' do
       delete :destroy, params: { id: animal.id }
       expect(response).to have_http_status(:no_content)
+    end
+
+    context 'when the object cannot be destroyed' do
+      let(:animal) { create(:animal, name: Animal::UNDELETABLE_NAME) }
+
+      it 'does not destroy the object' do
+        delete :destroy, params: { id: animal.id }
+        expect(Animal).to exist(animal.id)
+      end
+
+      it 'responds with 422 and the errors' do
+        delete :destroy, params: { id: animal.id }
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(JSON.parse(response.body)).to eq('base' => ['cannot be deleted'])
+      end
     end
   end
 end
