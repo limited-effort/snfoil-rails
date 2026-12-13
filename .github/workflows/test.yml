@@ -11,7 +11,16 @@ jobs:
 
     strategy:
       matrix:
-        ruby-version: ['3.3', '3.4', '4.0']
+        include:
+          - ruby-version: '3.3'
+          - ruby-version: '3.4'
+          - ruby-version: '4.0'
+          # Oldest supported Rails on the oldest supported Ruby
+          - ruby-version: '3.3'
+            rails-version: '7.1'
+
+    env:
+      IMAGE: limited-effort/snfoil-rails:${{ matrix.ruby-version }}-rails${{ matrix.rails-version || 'default' }}-test
 
     steps:
       - name: Checkout code
@@ -25,20 +34,23 @@ jobs:
         with:
           context: .
           load: true
-          tags: limited-effort/snfoil-policy:${{ matrix.ruby-version }}-test
+          tags: ${{ env.IMAGE }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
           build-args: |
             RUBY_VERSION=${{ matrix.ruby-version }}
+            RAILS_VERSION=${{ matrix.rails-version }}
 
       - name: Run Rubocop
-        run: docker run --rm limited-effort/snfoil-policy:${{ matrix.ruby-version }}-test bundle exec rubocop
+        run: docker run --rm ${{ env.IMAGE }} bundle exec rubocop
 
       - name: Run Fasterer
-        run: docker run --rm limited-effort/snfoil-policy:${{ matrix.ruby-version }}-test bundle exec fasterer
+        run: docker run --rm ${{ env.IMAGE }} bundle exec fasterer
 
       - name: Run Bundle Audit
-        run: docker run --rm limited-effort/snfoil-policy:${{ matrix.ruby-version }}-test bundle exec bundle audit check --update
+        # Rails 7.1 no longer gets security releases, so its advisories can't be fixed
+        if: ${{ !matrix.rails-version }}
+        run: docker run --rm ${{ env.IMAGE }} bundle exec bundle audit check --update
 
       - name: Run RSpec
-        run: docker run --rm limited-effort/snfoil-policy:${{ matrix.ruby-version }}-test bundle exec rspec
+        run: docker run --rm ${{ env.IMAGE }} bundle exec rspec

@@ -4,6 +4,7 @@
 
 - Require Ruby 3.3 or newer (previously 3.0).
 - Require Rack 3.1 or newer.
+- Require Rails 7.1 or newer, below 9. The gem now declares `actionpack` and `railties`, which it uses for `SnFoil::Rails::APIController`, the engine and the generators, and raises `activesupport` from 5.2.6 to 7.1. Older Rails couldn't run with the Ruby 3.3 and Rack 3.1 requirements anyway.
 - `SnFoil::Rails::API::Create`, `Update` and `Destroy` render validation errors with `status: :unprocessable_content` instead of the `:unprocessable_entity` symbol that Rack 3.1 deprecated. The response is still `422`.
 
 ### Fixed
