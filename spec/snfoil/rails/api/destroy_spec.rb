@@ -28,6 +28,26 @@ RSpec.describe SnFoil::Rails::API::Destroy do
     expect(including_class.snfoil_endpoints[:destroy][:with]).to eq :render_destroy
   end
 
+  describe '#render_destroy' do
+    let(:object) { Animal.new }
+
+    before do
+      including_class.define_method(:render) { |**_options| nil }
+      allow(including_class_instance).to receive(:render)
+    end
+
+    context 'when the object has errors' do
+      before { object.errors.add(:base, 'cannot be deleted') }
+
+      it 'renders the errors with :unprocessable_content' do
+        including_class_instance.render_destroy(object: object)
+
+        expect(including_class_instance).to have_received(:render)
+          .with(json: object.errors, status: :unprocessable_content)
+      end
+    end
+  end
+
   it 'adds #render_destroy' do
     expect(including_class_instance).to respond_to :render_destroy
   end
