@@ -60,6 +60,16 @@ RSpec.describe Api::AnimalsController, type: :controller do
       expect(json['animal']['id']).to be_positive
       expect(json['animal']['name']).to eq animal[:name]
     end
+
+    context 'when the object is invalid' do
+      let(:animal) { { name: '' } }
+
+      it 'responds with 422 and the errors' do
+        post :create, params: { animal: animal }
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(JSON.parse(response.body)).to eq('name' => ["can't be blank"])
+      end
+    end
   end
 
   describe 'PUT :update' do
@@ -74,6 +84,14 @@ RSpec.describe Api::AnimalsController, type: :controller do
       put :update, params: { id: animal.id, animal: { name: 'Alex Lifeson' } }
       json = JSON.parse(response.body)
       expect(json['animal']['id']).to eq animal.id
+    end
+
+    context 'when the object is invalid' do
+      it 'responds with 422 and the errors' do
+        put :update, params: { id: animal.id, animal: { name: '' } }
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(JSON.parse(response.body)).to eq('name' => ["can't be blank"])
+      end
     end
   end
 

@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Require Ruby 3.3 or newer (previously 3.0).
+- Require Rack 3.1 or newer.
+- `SnFoil::Rails::API::Create`, `Update` and `Destroy` render validation errors with `status: :unprocessable_content` instead of the `:unprocessable_entity` symbol that Rack 3.1 deprecated. The response is still `422`.
 
 ### Fixed
 
