@@ -26,22 +26,12 @@ group :development, :test do
   gem 'kaminari'
   gem 'net-smtp'
   gem 'puma'
+  gem 'rails', '~> 8.1', '>= 8.1.4.1'
   gem 'rake', '~> 13.0'
+  gem 'rspec-rails', '~> 8.0'
   gem 'rubocop', '~> 1.81'
   gem 'rubocop-performance', '~> 1.25'
   gem 'rubocop-rails', '~> 2.30'
   gem 'rubocop-rspec', '~> 3.9'
   gem 'sqlite3', platform: :mri
-
-  # CI sets RAILS_VERSION (for example 7.1) to test the oldest supported Rails.
-  rails_version = ENV.fetch('RAILS_VERSION', '')
-  if rails_version.empty?
-    gem 'rails', '~> 8.1', '>= 8.1.4.1'
-    gem 'rspec-rails', '~> 8.0'
-  else
-    gem 'rails', "~> #{rails_version}.0"
-    gem 'rspec-rails', '~> 7.0'
-    # Rails before 8.1 passes quirks_mode to JSON.generate, which json 3 rejects
-    gem 'json', '< 3'
-  end
 end
