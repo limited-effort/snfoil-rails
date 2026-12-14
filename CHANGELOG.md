@@ -6,9 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Require Ruby 3.3 or newer (previously 3.0).
-- Require Rack 3.1 or newer.
-- Require Rails 8.1 or newer (previously `activesupport` 5.2.6 or newer). The gem now declares `actionpack` and `railties`, which it uses for `SnFoil::Rails::APIController`, the engine and the generators.
+- Require Ruby 3.4 or newer (previously 3.0).
+- Require Rack 3.2.9 or newer, the first release with no known security advisories.
+- Require Rails 8.1.4.1 or newer (previously `activesupport` 5.2.6 or newer), the first release with no known security advisories. The gem now declares `actionpack` and `railties`, which it uses for `SnFoil::Rails::APIController`, the engine and the generators.
 - `SnFoil::Rails::API::Create`, `Update` and `Destroy` render validation errors with `status: :unprocessable_content` instead of the `:unprocessable_entity` symbol that Rack 3.1 deprecated. The response is still `422`.
 
 ### Fixed

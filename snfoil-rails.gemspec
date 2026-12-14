@@ -28,10 +28,10 @@ Gem::Specification.new do |spec|
   spec.executables   = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ['lib']
 
-  spec.add_dependency 'actionpack', '>= 8.1'
-  spec.add_dependency 'activesupport', '>= 8.1'
-  spec.add_dependency 'rack', '>= 3.1'
-  spec.add_dependency 'railties', '>= 8.1'
+  spec.add_dependency 'actionpack', '>= 8.1.4.1'
+  spec.add_dependency 'activesupport', '>= 8.1.4.1'
+  spec.add_dependency 'rack', '>= 3.2.9'
+  spec.add_dependency 'railties', '>= 8.1.4.1'
   spec.add_dependency 'snfoil', '>= 1.1.0', '< 2.0'
   spec.add_dependency 'snfoil-controller', '>= 1.1.1', '< 2.0'
 end
